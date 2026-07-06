@@ -1,0 +1,180 @@
+/* Google Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (utility) */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------
+   BASE STYLES
+   These apply globally, to every element on the page.
+--------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth; /* enables smooth scrolling for anchor links */
+  }
+
+  body {
+    @apply bg-base text-ink font-sans transition-colors duration-300;
+  }
+
+  /* Light mode overrides. The `.light` class is toggled on <html>
+     by ThemeContext.jsx */
+  html.light body {
+    @apply bg-light-bg text-light-ink;
+  }
+
+  /* Headings get the darkest ink in light mode for maximum contrast
+     against the off-white background. */
+  html.light h1,
+  html.light h2,
+  html.light h3,
+  html.light h4 {
+    color: theme('colors.light.ink');
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  /* Custom scrollbar so it matches the dark theme instead of the
+     browser default */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2c38;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3d4d;
+  }
+}
+
+/* ---------------------------------------------------
+   REUSABLE COMPONENT CLASSES
+   Small utility combos we reuse across sections, kept
+   here so components don't repeat long class strings.
+--------------------------------------------------- */
+@layer components {
+  /* Frosted "glass" panel used for the navbar, cards, and the hero's
+     signature status card */
+  .glass {
+    @apply bg-surface/60 backdrop-blur-md border border-white/10;
+  }
+
+html.light .glass {
+    background: rgba(250, 250, 248, 0.75);
+    border: 1px solid rgba(24, 24, 27, 0.08);
+    backdrop-filter: blur(20px);
+}
+
+  }
+
+  /* ---------------------------------------------------
+     LIGHT THEME CONTRAST OVERRIDES
+     Components use dark-theme-first classes like `text-ink-muted`
+     that don't automatically adapt. These overrides make sure text,
+     borders, and hover states stay readable and accessible once the
+     light theme is active, without touching component markup or
+     layout/animations. Values reference the darker `light.*` palette
+     defined in tailwind.config.js.
+  --------------------------------------------------- */
+  html.light .text-ink {
+    color: theme('colors.light.ink');
+  }
+  html.light .text-ink-muted {
+    color: theme('colors.light.muted');
+  }
+  html.light .text-ink-faint {
+    color: theme('colors.light.muted');
+    opacity: 0.75;
+  }
+  html.light .border-white\/10,
+  html.light .border-white\/15,
+  html.light .border-white\/5 {
+    border-color: theme('colors.light.border');
+  }
+  html.light .bg-white\/5 {
+    background-color: rgba(15, 17, 21, 0.045);
+  }
+  html.light .bg-white\/70,
+  html.light .bg-white\/80 {
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+  html.light ::-webkit-scrollbar-thumb {
+    background: #D3D3CF;
+  }
+  html.light ::-webkit-scrollbar-thumb:hover {
+    background: #BEBEB8;
+  }
+
+  /* Section wrapper: consistent max-width + responsive padding for
+     every section on the page */
+  .section {
+    @apply mx-auto max-w-6xl px-6 sm:px-8 lg:px-12 py-24 sm:py-32;
+  }
+
+  /* Small uppercase label used above section headings, e.g. "02 — Skills" */
+  .section-eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent-soft mb-4;
+  }
+
+  /* Primary call-to-action button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3
+           font-medium text-white transition-all duration-300
+           hover:bg-accent-soft hover:shadow-[0_0_30px_-5px_theme(colors.accent.DEFAULT)]
+           active:scale-95;
+  }
+
+  /* Secondary / outline button */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15
+           px-6 py-3 font-medium text-ink transition-all duration-300
+           hover:border-accent/60 hover:text-accent-soft active:scale-95;
+  }
+
+  html.light .btn-secondary {
+    @apply border-black/10 text-light-ink hover:border-accent/60;
+  }
+
+
+/* ---------------------------------------------------
+   SCROLL-REVEAL ANIMATION
+   Elements start hidden + shifted down. The useScrollReveal
+   hook adds "is-visible" once the element enters the viewport.
+--------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect users who've asked for reduced motion at the OS level.
+   Covers scroll-reveal, the ambient hero blobs, and any lingering
+   CSS-driven animation/transition so the site stays calm for them. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-blob,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
