@@ -18,6 +18,7 @@ export const personalInfo = {
   // hides that icon instead of pointing nowhere.
   socials: {
     linkedin: 'https://www.linkedin.com/in/samirsolanki4610',
+    github: 'https://github.com/samirsolanki4610'
   },
 };
 

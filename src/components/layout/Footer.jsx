@@ -1,4 +1,4 @@
-import { FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiLinkedin, FiGithub,FiMail } from 'react-icons/fi';
 import { personalInfo } from '../../data/siteData';
 
 export default function Footer() {
@@ -11,6 +11,11 @@ export default function Footer() {
       icon: FiLinkedin,
       href: personalInfo.socials.linkedin,
       label: 'LinkedIn',
+    },
+        personalInfo.socials.github && {
+      icon: FiGithub,
+      href: personalInfo.socials.github,
+      label: 'Github',
     },
     personalInfo.email && {
       icon: FiMail,

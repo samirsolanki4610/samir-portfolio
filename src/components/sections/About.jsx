@@ -1,7 +1,6 @@
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import SectionHeading from '../ui/SectionHeading';
-import CountUp from '../ui/CountUp';
-import { aboutText, aboutStats } from '../../data/siteData';
+import { aboutText } from '../../data/siteData';
 
 export default function About() {
   // Each element that should "reveal" on scroll gets its own ref
