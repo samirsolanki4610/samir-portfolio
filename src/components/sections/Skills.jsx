@@ -9,7 +9,7 @@ export default function Skills() {
         index="02"
         label="Skills"
         title="Tools I work with"
-        subtitle="A snapshot of the languages, frameworks, and tools I use most often. Levels are self-assessed as I continue learning."
+        subtitle="A collection of the technologies, frameworks, AI tools, and developer tools I use to build modern web applications."
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
