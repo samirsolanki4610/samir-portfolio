@@ -13,7 +13,7 @@
  */
 export default function SectionHeading({ index, label, title, subtitle }) {
   return (
-    <div className="mb-12 sm:mb-16">
+    <div className="mb-8 sm:mb-10">
       <p className="section-eyebrow">
         {index} — {label}
       </p>
