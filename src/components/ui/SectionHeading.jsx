@@ -21,7 +21,7 @@ export default function SectionHeading({ index, label, title, subtitle }) {
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 max-w-xl text-ink-muted text-base sm:text-lg">
+        <p className="mt-4 text-ink-muted text-base sm:text-lg">
           {subtitle}
         </p>
       )}

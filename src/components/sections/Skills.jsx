@@ -12,7 +12,7 @@ export default function Skills() {
         subtitle="A collection of the technologies, frameworks, AI tools, and developer tools I use to build modern web applications."
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
         {skillGroups.map((group, i) => (
           <SkillCard
             key={group.category}

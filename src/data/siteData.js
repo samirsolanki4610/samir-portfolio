@@ -22,23 +22,16 @@ export const personalInfo = {
 };
 
 export const aboutText = {
-  intro:
-    "I'm an IT student at L.D. College of Engineering with a strong interest in full-stack web development.",
   paragraphs: [
-    "I enjoy building responsive, user-friendly, and modern web applications while continuously improving my problem-solving skills through Data Structures and Algorithms.",
-    "My current technical toolkit includes HTML, CSS, Tailwind CSS, JavaScript, React, Python, FastAPI, MySQL, Git, and GitHub. I'm currently focused on strengthening my backend development skills and growing as a software developer.",
-    "I'm always open to learning, collaborating, and connecting with other developers and professionals.",
+    "I'm an IT student at L.D. College of Engineering with a passion for building modern web applications and continuously growing as a software developer.",
+  
+    "I enjoy turning ideas into real-world applications that are clean, intuitive, and easy to use. Every project gives me an opportunity to improve my problem-solving skills, write better code, and gain a deeper understanding of software engineering.",
+
+    "I believe the best way to learn is by building. Whether I'm exploring new technologies, improving an existing project, or understanding development best practices, I'm always looking for ways to grow both technically and professionally.",
+
+    "Outside of coding, I enjoy playing cricket, staying active through fitness, and connecting with other developers. I'm always open to learning, collaborating, and contributing to meaningful projects."
   ],
 };
-
-// Honest, non-fabricated highlights — dates and counts come directly
-// from the resume rather than invented client/project numbers.
-export const aboutStats = [
-  { value: 2024, suffix: '', label: 'Started my B.E.' },
-  { value: 2028, suffix: '', label: 'Expected graduation' },
-  { value: 10, suffix: '', label: 'Technologies I use' },
-  { value: 3, suffix: 'rd', label: 'Year IT student' },
-];
 
 // Skills grouped by category, pulled directly from the resume's
 // technical skills list. Levels are self-assessed familiarity, not
@@ -47,26 +40,41 @@ export const skillGroups = [
   {
     category: 'Frontend',
     skills: [
-      { name: 'HTML & CSS', level: 85 },
-      { name: 'JavaScript', level: 75 },
-      { name: 'React', level: 70 },
-      { name: 'Tailwind CSS', level: 80 },
+      { name: 'HTML' },
+      { name: 'CSS'},
+      { name: 'JavaScript'},
+      { name: 'React'},
+      { name: 'Tailwind CSS'},
     ],
   },
   {
     category: 'Backend',
     skills: [
-      { name: 'Python', level: 85 },
-      { name: 'FastAPI', level: 75 },
-      { name: 'MySQL', level: 80 },
+      { name: 'Python'},
+      { name: 'FastAPI'},
+      { name: 'MySQL' },
+      { name: 'Rest APIs' },
+      { name: 'SQLite'},
     ],
   },
   {
-    category: 'Tools & Practice',
+    category: 'Developer Tools',
     skills: [
-      { name: 'Git', level: 78 },
-      { name: 'GitHub', level: 80 },
-      { name: 'Problem Solving (DSA)', level: 70 },
+      { name: 'Git'},
+      { name: 'GitHub'},
+      { name: 'VS Code' },
+      { name: 'Postman' },
+      { name: 'Vercel'},
+    ],
+  },
+  {
+    category: 'AI Tools',
+    skills: [
+      { name: 'ChatGPT' },
+      { name: 'Emergent AI' },
+      { name: 'Claude' },
+      { name: 'Gemini' },
+      { name: 'Canva' },
     ],
   },
 ];

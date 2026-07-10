@@ -41,22 +41,13 @@ export default function SkillCard({ category, skills, delay = 0 }) {
         {category}
       </h3>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         {skills.map((skill) => (
-          <div key={skill.name}>
-            <div className="mb-1.5 flex justify-between text-sm">
-              <span className="text-ink-muted">{skill.name}</span>
-              <span className="font-mono text-xs text-accent-soft">{skill.level}%</span>
-            </div>
-            {/* Progress bar track */}
-            <div className="h-1.5 w-full rounded-full bg-white/5 overflow-hidden">
-              {/* Progress bar fill — width animates from 0 to `level`% only
-                  once the card is visible, using a CSS transition */}
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-accent to-amber transition-all duration-1000 ease-out"
-                style={{ width: isVisible ? `${skill.level}%` : '0%' }}
-              />
-            </div>
+          <div
+            key={skill.name}
+            className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-ink-muted transition-all duration-300 hover:border-accent/40 hover:bg-white/10"
+          >
+            {skill.name}
           </div>
         ))}
       </div>
