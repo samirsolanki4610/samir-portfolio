@@ -9,7 +9,7 @@ export const personalInfo = {
   name: 'Samir Solanki',
   role: 'Full-Stack Web Developer',
   tagline:
-    'I build responsive, user-friendly web applications with React, FastAPI, and Python — while sharpening my problem-solving skills through DSA.',
+    'I build modern, responsive web applications with a focus on clean design, performance, and user experience.I am passionate about creating practical solutions and continuously growing as a full-stack developer.',
   location: 'Ahmedabad, Gujarat, India',
   availability: 'Open to learning & collaborating',
   email: 'samirsolanki4610@gmail.com',

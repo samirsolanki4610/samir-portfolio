@@ -64,7 +64,7 @@ export default function Hero() {
             variants={lineVariants}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-semibold leading-[1.1] tracking-tight text-ink"
           >
-            Hi, I'm {personalInfo.name.split(' ')[0]} —
+            Hi, I'm {personalInfo.name.split(' ')[0]}
             <br />
             <span className="text-accent">{personalInfo.role}</span>
           </motion.h1>
@@ -125,14 +125,21 @@ export default function Hero() {
             <p className="text-sm text-ink-muted">{personalInfo.location}</p>
           </div>
 
-          <div className="mt-6 grid grid-cols-3 gap-2 border-t border-white/10 pt-4">
-            {['React', 'Python', 'FastAPI'].map((tech) => (
-              <span
-                key={tech}
-                className="rounded-lg bg-white/5 py-1.5 text-center text-[11px] font-mono text-ink-muted"
+          <div className="mt-6 border-t border-white/10 pt-4 space-y-2">
+            {[
+              { icon: "🎓", text: "IT Student" },
+              { icon: "💻", text: "Full-Stack Developer" },
+              { icon: "🧩", text: "DSA Enthusiast" },
+            ].map((item) => (
+              <div
+                key={item.text}
+                className="flex items-center gap-3 rounded-lg bg-white/5 px-4 py-3"
               >
-                {tech}
-              </span>
+                <span className="text-lg">{item.icon}</span>
+                <span className="text-sm font-medium text-ink-muted">
+                  {item.text}
+                </span>
+              </div>
             ))}
           </div>
         </motion.div>
