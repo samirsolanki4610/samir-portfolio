@@ -37,11 +37,11 @@ export default {
         // body text, and a slightly warm off-white background instead of
         // stark white so cards and borders stay visible.
        light: {
-          bg: '#E1E1E1',
-          surface: '#EEEEEE',
-          ink: '#18181B',
-          muted: '#52525B',
-          border: '#CCCCCC',
+          bg: '#D7DAE2',
+          surface: '#ECEEF3',
+          ink: '#111827',      // Almost black
+          muted: '#374151',    // Dark gray
+          border: '#C4CAD5',
       },
       },
       fontFamily: {

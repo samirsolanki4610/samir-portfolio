@@ -15,7 +15,7 @@
   }
 
   body {
-    @apply bg-base text-ink font-sans transition-colors duration-300;
+    @apply bg-base text-ink font-sans transition-all duration-500 ease-in-out;
   }
 
   /* Light mode overrides. The `.light` class is toggled on <html>
@@ -66,9 +66,9 @@
     @apply bg-surface/60 backdrop-blur-md border border-white/10;
   }
 
-html.light .glass {
-    background: rgba(250, 250, 248, 0.75);
-    border: 1px solid rgba(24, 24, 27, 0.08);
+html.light .glass{
+    background:rgba(248,249,250,.85);
+    border:1px solid #D1D5DB;
     backdrop-filter: blur(20px);
 }
 
@@ -83,34 +83,97 @@ html.light .glass {
      layout/animations. Values reference the darker `light.*` palette
      defined in tailwind.config.js.
   --------------------------------------------------- */
-  html.light .text-ink {
-    color: theme('colors.light.ink');
-  }
-  html.light .text-ink-muted {
-    color: theme('colors.light.muted');
-  }
-  html.light .text-ink-faint {
-    color: theme('colors.light.muted');
-    opacity: 0.75;
-  }
-  html.light .border-white\/10,
-  html.light .border-white\/15,
-  html.light .border-white\/5 {
-    border-color: theme('colors.light.border');
-  }
-  html.light .bg-white\/5 {
-    background-color: rgba(15, 17, 21, 0.045);
-  }
-  html.light .bg-white\/70,
-  html.light .bg-white\/80 {
-    background-color: rgba(255, 255, 255, 0.9);
-  }
-  html.light ::-webkit-scrollbar-thumb {
-    background: #D3D3CF;
-  }
-  html.light ::-webkit-scrollbar-thumb:hover {
-    background: #BEBEB8;
-  }
+/* ---------------------------------------------------
+   LIGHT THEME OVERRIDES
+--------------------------------------------------- */
+
+html.light .text-ink{
+    color:#111827 !important;
+}
+
+html.light .text-ink-muted{
+    color:#374151 !important;
+}
+
+html.light .text-ink-faint{
+    color:#4B5563 !important;
+    opacity:1;
+}
+
+/* Hero paragraph & normal text */
+html.light p {
+  color: #374151
+}
+
+/* Better heading contrast */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4 {
+   color: #111827
+}
+
+/* Accent color - darker purple */
+html.light .text-accent,
+html.light .text-accent-soft {
+  color:#4F46E5;
+}
+
+/* Primary Button */
+html.light .btn-primary {
+  background: #4F46E5;
+  color: white;
+}
+
+html.light .btn-primary:hover {
+  background: #4338CA;
+}
+
+/* Secondary Button */
+html.light .btn-secondary{
+    border-color:#D1D5DB;
+    color:#111827;
+}
+
+html.light .btn-secondary:hover{
+    background:#E5E7EB;
+}
+
+/* Borders */
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/5 {
+  border-color: #C4CAD5;
+}
+
+/* Small backgrounds */
+html.light .bg-white\/5 {
+  background:#F3F4F6;
+}
+
+html.light .bg-white\/70,
+html.light .bg-white\/80 {
+  background:#FFFFFF;
+}
+
+/* Navbar Links */
+html.light nav a {
+  color: #111827 !important;
+  font-weight: 500;
+}
+
+html.light nav a:hover {
+  color: #4F46E5;
+}
+
+/* Scrollbar */
+html.light ::-webkit-scrollbar-thumb {
+  background: #AEB6C3;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #8F99AA;
+}
 
   /* Section wrapper: consistent max-width + responsive padding for
      every section on the page */
